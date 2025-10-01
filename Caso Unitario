@@ -1,0 +1,41 @@
+//Valdicacion de usuarios
+const { validateUser } = require("../src/services/userService");
+
+test("Debe validar correctamente al admin con usuario y contraseña correctos", () => {
+  const result = validateUser("admin", "admin123");
+  expect(result).toBe(true);  
+});
+
+test("Debe fallar con credenciales incorrectas", () => {
+  const result = validateUser("admin", "wrongpass");
+  expect(result).toBe(false);
+});
+
+
+//Doble Reserva
+const { reserveHour } = require("../src/services/reservationService");
+
+test("Debe permitir reservar una hora disponible", () => {
+  const result = reserveHour("user1", "2025-09-17 10:00");
+  expect(result).toBe(true);
+});
+
+test("Debe rechazar una reserva duplicada en la misma hora", () => {
+
+  reserveHour("user1", "2025-09-17 10:00");
+
+  const result = reserveHour("user2", "2025-09-17 10:00");
+  expect(result).toBe(false);
+});
+
+
+//Categorias de profesionales
+const { getCategories } = require("../src/services/categoryService");
+
+test("Las categorías deben incluir oficios de autos", () => {
+  const categories = getCategories();
+  expect(categories).toContain("gomeros");
+  expect(categories).toContain("electricistas de autos");
+  expect(categories).toContain("chaperos");
+  expect(categories).toContain("mecánicos");
+});
